@@ -38,13 +38,8 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 | Component | Description | Quantity |
 |---|---|---|
 | MQ-2 Gas/Smoke Sensor | Detects LPG, propane, methane, smoke, CO | 1 |
-| Microcontroller (Arduino Uno / ESP32) | Core processing unit | 1 |
 | Buzzer | Audible alarm | 1 |
-| LEDs (Red/Green) | Visual status indicators | 2–3 |
-| 16x2 LCD / OLED Display | Real-time gas concentration display | 1 |
-| Relay Module | Controls exhaust fan / solenoid valve | 1 |
 | Exhaust Fan (optional) | Ventilation on gas detection | 1 |
-| Wi-Fi Module (ESP8266/ESP32 built-in) | Remote alerts via IoT | 1 |
 | Power Supply (5V/9V) | System power | 1 |
 | Jumper Wires & Breadboard/PCB | Circuit connections | — |
 
