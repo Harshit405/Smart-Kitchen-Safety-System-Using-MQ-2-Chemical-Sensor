@@ -39,7 +39,6 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 |---|---|---|
 | MQ-2 Gas/Smoke Sensor | Detects LPG, propane, methane, smoke, CO | 1 |
 | Buzzer | Audible alarm | 1 |
-| Exhaust Fan (optional) | Ventilation on gas detection | 1 |
 | Power Supply (5V/9V) | System power | 1 |
 | Jumper Wires & Breadboard/PCB | Circuit connections | — |
 
@@ -72,11 +71,9 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 1. The MQ-2 sensor's sensing element reacts to combustible gases and smoke particles, changing its resistance proportionally to gas concentration.
 2. The microcontroller reads this analog voltage and converts it into a PPM (parts-per-million) gas concentration value.
 3. If the concentration exceeds a predefined safety threshold:
-   - The buzzer and red LED activate immediately.
-   - The LCD displays a warning message with the gas level.
+   - The buzzer  activate immediately.
    - The relay can trigger an exhaust fan or cut off the gas supply valve.
-   - A notification is sent to the user's smartphone via the IoT module (if configured).
-4. When gas levels return to normal, the system resets automatically to standby mode (green LED).
+4. When gas levels return to normal, the system resets automatically to standby mode.
 
 ---
 
