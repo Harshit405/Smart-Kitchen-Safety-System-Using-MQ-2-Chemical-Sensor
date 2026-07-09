@@ -54,14 +54,6 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 | A0 (Analog Out) | A0 |
 | D0 (Digital Out) | D2 (optional) |
 
-| Peripheral | Arduino Pin |
-|---|---|
-| Buzzer | D8 |
-| Red LED | D7 |
-| Green LED | D6 |
-| Relay IN | D5 |
-| LCD (I2C) | SDA/SCL (A4/A5) |
-
 ---
 
 ## 💻 Software Requirements
