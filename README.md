@@ -45,7 +45,7 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 
 ---
 
-## 🔌 Circuit Connections (Example: Arduino Uno)
+## 🔌 Circuit Connections ( Arduino Uno)
 
 | MQ-2 Sensor Pin | Arduino Pin |
 |---|---|
