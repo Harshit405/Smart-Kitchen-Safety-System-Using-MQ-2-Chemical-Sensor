@@ -91,55 +91,29 @@ This project aims to reduce the risk of kitchen fires, gas leak explosions, and 
 ## 📝 Sample Arduino Code
 
 ```cpp
-#include <LiquidCrystal_I2C.h>
-#include <Wire.h>
-
-#define MQ2_PIN A0
-#define BUZZER_PIN 8
-#define RED_LED 7
-#define GREEN_LED 6
-#define RELAY_PIN 5
-#define GAS_THRESHOLD 300  // Adjust based on calibration
-
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+#define GAS_SENSOR_PIN A1
+#define BUZZER_PIN 3
+#define THRESHOLD 53
 
 void setup() {
-  pinMode(BUZZER_PIN, OUTPUT);
-  pinMode(RED_LED, OUTPUT);
-  pinMode(GREEN_LED, OUTPUT);
-  pinMode(RELAY_PIN, OUTPUT);
-  Serial.begin(9600);
-  lcd.init();
-  lcd.backlight();
-  lcd.print("System Ready...");
-  delay(2000);
+    pinMode(GAS_SENSOR_PIN, INPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
+    Serial.begin(9600);
 }
 
 void loop() {
-  int gasValue = analogRead(MQ2_PIN);
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print("Gas Level: ");
-  lcd.print(gasValue);
+    int gasValue = analogRead(GAS_SENSOR_PIN);
+    Serial.print("Gas Sensor Value: ");
+    Serial.println(gasValue);
 
-  if (gasValue > GAS_THRESHOLD) {
-    digitalWrite(BUZZER_PIN, HIGH);
-    digitalWrite(RED_LED, HIGH);
-    digitalWrite(GREEN_LED, LOW);
-    digitalWrite(RELAY_PIN, HIGH);
-    lcd.setCursor(0, 1);
-    lcd.print("!! GAS ALERT !!");
-    Serial.println("WARNING: Gas leak detected!");
-  } else {
-    digitalWrite(BUZZER_PIN, LOW);
-    digitalWrite(RED_LED, LOW);
-    digitalWrite(GREEN_LED, HIGH);
-    digitalWrite(RELAY_PIN, LOW);
-    lcd.setCursor(0, 1);
-    lcd.print("Status: Safe");
-  }
+    if (gasValue > THRESHOLD) {
+        digitalWrite(BUZZER_PIN, HIGH);
+        Serial.println("Smoke Detected! Buzzer ON");
+    } else {
+        digitalWrite(BUZZER_PIN, LOW);
+    }
 
-  delay(1000);
+    delay(300);
 }
 ```
 
